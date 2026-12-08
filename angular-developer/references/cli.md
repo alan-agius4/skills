@@ -35,7 +35,7 @@ _Note: There is no command to generate a single route definition. Generate a com
 
 ## 3. Development Server & Proxying
 
-Start the local development server with hot-module replacement (HMR):
+Start the local development server with hot-module replacement (HMR) only when explicitly requested by the user:
 
 ```bash
 ng serve
@@ -48,7 +48,7 @@ To proxy API requests during development (e.g., rerouting `/api` to a local Node
 1. Create `src/proxy.conf.json`:
    ```json
    {
-     "/api/**": {"target": "http://localhost:3000", "secure": false}
+     "/api/**": {"target": "http://localhost:3000"}
    }
    ```
 2. Update `angular.json` under the `serve` target:
@@ -77,10 +77,7 @@ ng build
 
 ## 6. Deployment
 
-To deploy an application, you must first add a deployment builder, then run the deploy command:
+> [!IMPORTANT]
+> Deployment publishes the application to an external hosting target and is a user-initiated operational step. Do not run `ng deploy` or add a deployment builder automatically; require explicit user confirmation of the target provider and environment, or provide the commands for the user to run directly.
 
-```bash
-# Example for Firebase
-ng add @angular/fire
-ng deploy
-```
+Deploying with the Angular CLI requires adding a hosting provider's deployment package (for example, `ng add @angular/fire` for Firebase) and running `ng deploy`. Refer to the [Angular deployment guide](https://angular.dev/tools/cli/deployment) for supported hosting providers and setup steps.

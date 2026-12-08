@@ -20,77 +20,14 @@ When the MCP server is enabled, AI agents have access to the following tools:
 
 ## Configuration
 
-To use the MCP server, you configure your host environment (IDE or CLI) to run `npx @angular/cli mcp`.
+> [!IMPORTANT]
+> Configuring the Angular CLI MCP server in an IDE or agent host is a user-managed step. Do not create or modify IDE or agent configuration files automatically.
 
-### Antigravity IDE
-
-Create a file named `.antigravity/mcp.json` in your project's root:
-
-```json
-{
-  "mcpServers": {
-    "angular-cli": {
-      "command": "npx",
-      "args": ["-y", "@angular/cli", "mcp"]
-    }
-  }
-}
-```
-
-### Gemini CLI
-
-Create `.gemini/settings.json` in the project root:
-
-```json
-{
-  "mcpServers": {
-    "angular-cli": {
-      "command": "npx",
-      "args": ["-y", "@angular/cli", "mcp"]
-    }
-  }
-}
-```
-
-### Cursor
-
-Create `.cursor/mcp.json` in the project root (or globally at `~/.cursor/mcp.json`):
-
-```json
-{
-  "mcpServers": {
-    "angular-cli": {
-      "command": "npx",
-      "args": ["-y", "@angular/cli", "mcp"]
-    }
-  }
-}
-```
-
-### VS Code
-
-Create `.vscode/mcp.json`:
-
-```json
-{
-  "servers": {
-    "angular-cli": {
-      "command": "npx",
-      "args": ["-y", "@angular/cli", "mcp"]
-    }
-  }
-}
-```
+If the user asks how to enable the Angular CLI MCP server, direct them to the [official Angular MCP Server setup guide](https://angular.dev/ai/mcp), which covers host configuration for Antigravity IDE, Gemini CLI, Cursor, VS Code, and other clients using `ng mcp`.
 
 ## Command Options
 
-You can pass arguments to the MCP server in the `args` array of your configuration:
+The MCP server supports the following CLI flags when configured by the user:
 
 - `--read-only`: Only registers tools that do not modify the project.
 - `--local-only`: Only registers tools that do not require an internet connection.
-
-Example for read-only mode:
-
-```json
-"args": ["-y", "@angular/cli", "mcp", "--read-only"]
-```
